@@ -1,0 +1,20 @@
+{
+  "case_id": "s0001",
+  "coordinate_system": "RAS+_mm",
+  "atlas_to_ras_mm": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+  "ct": "../data/raw_patient/s0001/ct.nii.gz",
+  "minimum_bone_bbox_iou": 0.05,
+  "tps_smoothing": 1.0,
+  "bones": [
+    {"name":"hip_left","atlas":"../data/atlas/bones/hip_left.obj","mask":"../data/raw_patient/s0001/segmentations/hip_left.nii.gz"},
+    {"name":"hip_right","atlas":"../data/atlas/bones/hip_right.obj","mask":"../data/raw_patient/s0001/segmentations/hip_right.nii.gz"},
+    {"name":"vertebrae_L1","atlas":"../data/atlas/bones/vertebrae_L1.obj","mask":"../data/raw_patient/s0001/segmentations/vertebrae_L1.nii.gz"},
+    {"name":"sternum","atlas":"../data/atlas/bones/sternum.obj","mask":"../data/raw_patient/s0001/segmentations/sternum.nii.gz"},
+    {"name":"humerus_left","atlas":"../data/atlas/bones/humerus_left.obj","mask":"../data/raw_patient/s0001/segmentations/humerus_left.nii.gz"}
+  ],
+  "muscles": [
+    {"name":"multifidus_left","layer":1,"atlas":"../data/atlas/muscles/layer_1_deep/multifidus_left.obj","color":"#a45360"},
+    {"name":"longissimus_left","layer":2,"atlas":"../data/atlas/muscles/layer_2_mid/longissimus_left.obj","color":"#c4736b"},
+    {"name":"latissimus_dorsi_left","layer":3,"atlas":"../data/atlas/muscles/layer_3_superficial/latissimus_dorsi_left.obj","color":"#dc9b81"}
+  ]
+}

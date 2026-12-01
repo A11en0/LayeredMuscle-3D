@@ -1,0 +1,41 @@
+{
+  "name": "layeredmuscle-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "predev": "python3 ../scripts/sync_web_assets.py",
+    "prebuild": "python3 ../scripts/sync_web_assets.py",
+    "typecheck": "tsc --noEmit",
+    "test:assets": "node tests/assets-smoke.mjs",
+    "test:real-browser": "node tests/real-browser-smoke.mjs",
+    "test:phase6": "node tests/phase6-smoke.mjs",
+    "test:cases": "node tests/case-library-smoke.mjs"
+  },
+  "dependencies": {
+    "@niivue/niivue": "0.69.0",
+    "@react-three/drei": "^10.7.0",
+    "@react-three/fiber": "9.8.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "lucide-react": "^1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright": "^1.64.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.0",
+    "vitest": "^5.0.5"
+  }
+}

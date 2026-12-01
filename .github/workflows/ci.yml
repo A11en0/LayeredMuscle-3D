@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python 3.12 (unit tests & self-tests)
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      PYVISTA_OFF_SCREEN: "true"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install headless 3D runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgl1 \
+            libglib2.0-0 \
+            libxrender1 \
+            libgomp1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package with CPU PyTorch and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu "torch>=2.4"
+          python -m pip install -e ".[test]"
+
+      - name: Run pure unit test suite
+        run: pytest -q -m "not artifact"
+
+      - name: Run core module self-tests
+        run: |
+          python -m src.geometry --self-test
+          python -m src.preprocess.surfaces --self-test
+          python -m src.preprocess.extract_patient_anchors --self-test
+          python -m src.registration.coarse --self-test
+          python -m src.registration.refine --self-test
+          python -m src.registration.stage1_bone_tps --self-test
+          python -m src.registration.stage2_diff_refine --self-test
+          python -m src.registration.bone_refine --self-test
+          python -m src.voxelize.masks --self-test
+          python -m src.voxelize.metrics --self-test
+          python -m src.voxelize.mesh_to_nifti --self-test
+          python -m src.voxelize.evaluate_metrics --self-test
+          python -m src.demo --self-test
+          python -m src.pipeline --self-test
+          python scripts/prepare_totalsegmentator_sample.py --self-test
+          python scripts/quickstart_demo.py --self-test
+
+  web-viewer:
+    name: Web Viewer (Node 22 typecheck & Vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web_viewer/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --prefix web_viewer
+
+      - name: TypeScript typecheck
+        run: npm run typecheck --prefix web_viewer
+
+      - name: Run Vitest unit tests
+        run: npm test --prefix web_viewer

@@ -1,0 +1,91 @@
+cff-version: 1.2.0
+message: >-
+  If you use LayeredMuscle-3D in academic work or software, please cite this
+  repository as below. When reproducing clinical CT experiments with
+  TotalSegmentator v2 data (CC-BY 4.0, fetched on demand and not redistributed
+  in this repository), please also cite Wasserthal et al. (2023) and the
+  TotalSegmentator v2 Zenodo dataset listed in references.
+type: software
+title: "LayeredMuscle-3D: Articulated Bone-Driven Layered Muscle Synthesis and RAS+ 3D/MPR Workbench"
+version: 0.1.0
+date-released: "2026-11-25"
+repository-code: "https://github.com/A11en0/LayeredMuscle-3D"
+license: Apache-2.0
+authors:
+  - name: "LayeredMuscle-3D Contributors"
+abstract: >-
+  An open-source research pipeline and interactive 3D/MPR web workbench for
+  articulated bone-driven atlas-to-patient layered muscle mesh transfer in
+  native RAS+ millimeter coordinates, preserving exact atlas face topology and
+  UV parameterization while outputting native-grid NIfTI labels and layered
+  GLB assets.
+keywords:
+  - medical-imaging
+  - 3d-registration
+  - musculoskeletal-modeling
+  - muscle-segmentation
+  - anatomy-viewer
+  - nifti
+  - gltf
+  - pytorch
+  - threejs
+  - niivue
+references:
+  - type: article
+    title: "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images"
+    authors:
+      - family-names: Wasserthal
+        given-names: Jakob
+      - family-names: Breit
+        given-names: Hanns-Christian
+      - family-names: Meyer
+        given-names: Manfred T.
+      - family-names: Pradella
+        given-names: Maurice
+      - family-names: Hinck
+        given-names: Daniel
+      - family-names: Sauter
+        given-names: Alexander W.
+      - family-names: Heye
+        given-names: Tobias
+      - family-names: Boll
+        given-names: Daniel T.
+      - family-names: Cyriac
+        given-names: Joshy
+      - family-names: Yang
+        given-names: Shan
+      - family-names: Bach
+        given-names: Michael
+      - family-names: Segeroth
+        given-names: Martin
+    journal: "Radiology: Artificial Intelligence"
+    volume: 5
+    issue: 5
+    year: 2023
+    doi: "10.1148/ryai.230024"
+    notes: >-
+      Primary publication for the TotalSegmentator dataset used in on-demand
+      real CT benchmarks.
+  - type: dataset
+    title: "TotalSegmentator: Dataset with 104 anatomical structures for 1204 CT images (v2.0.0)"
+    authors:
+      - family-names: Wasserthal
+        given-names: Jakob
+      - family-names: Meyer
+        given-names: Manfred
+      - family-names: Breit
+        given-names: Hanns-Christian
+      - family-names: Cyriac
+        given-names: Joshy
+      - family-names: Yang
+        given-names: Shan
+      - family-names: Segeroth
+        given-names: Martin
+    year: 2023
+    license: CC-BY-4.0
+    doi: "10.5281/zenodo.8367088"
+    url: "https://zenodo.org/records/8367088"
+    notes: >-
+      Real CT reference and target cases are fetched selectively via HTTP 206
+      Range requests under CC-BY 4.0 attribution and are never redistributed in
+      the LayeredMuscle-3D repository.

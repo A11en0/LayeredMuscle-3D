@@ -1,0 +1,43 @@
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Environment secrets & logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Web viewer dependencies & generated build/test/asset directories
+node_modules/
+*.tsbuildinfo
+web_viewer/dist/
+web_viewer/test-results/
+web_viewer/playwright-report/
+web_viewer/public/assets/
+web_viewer/public/cases/
+
+# Generated datasets, on-demand TotalSegmentator (CC-BY 4.0) downloads, and pipeline outputs
+# Note: Lightweight documentation previews under docs/assets/ are tracked in git.
+data/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
